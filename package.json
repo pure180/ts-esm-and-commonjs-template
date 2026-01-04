@@ -1,0 +1,67 @@
+{
+  "authors": [
+    {
+      "name": "Daniel Pfisterer",
+      "email": "info@daniel-pfisterer.de"
+    }
+  ],
+  "name": "ts-esm-and-commonjs-template",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A TypeScript package template that supports both ESM and CommonJS",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "build": "pnpm run build:esm && pnpm run build:cjs && pnpm run build:types",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\": \"commonjs\"}' > dist/cjs/package.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rimraf dist coverage node_modules .eslintcache *.tsbuildinfo",
+    "lint": "biome lint src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src",
+    "format:check": "biome format src",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "coverage": "vitest run --coverage",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "typescript",
+    "esm",
+    "commonjs",
+    "dual-module"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@vitest/ui": "^4.0.16",
+    "husky": "^9.1.7",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

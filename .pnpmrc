@@ -1,0 +1,14 @@
+# Enable shamefully-hoist for better compatibility with tools that don't support pnpm's strict mode
+shamefully-hoist=false
+
+# Auto install peer dependencies
+auto-install-peers=true
+
+# Don't be strict about peer dependencies (warns instead of errors)
+strict-peer-dependencies=false
+
+# Use workspace protocol for local packages
+link-workspace-packages=true
+
+# Save exact versions in package.json
+save-exact=false
